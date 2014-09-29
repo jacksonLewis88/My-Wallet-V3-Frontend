@@ -29,18 +29,6 @@ describe "DashboardCtrl", ->
     return
   )
     
-  it "should logout",  inject((Wallet, $state, $timeout) ->
-    spyOn(Wallet, "logout").and.callThrough()
-    
-    scope.logout()
-    
-    expect(Wallet.logout).toHaveBeenCalled()
-    
-    expect(scope.status.isLoggedIn).toBe(false)    
-    
-    return
-  )  
-    
   it "should login",  inject((Wallet, $state, $timeout) ->
     # Logout and reload controller first
     Wallet.logout()
