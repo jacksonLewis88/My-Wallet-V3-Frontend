@@ -26,7 +26,3 @@ describe "AddressesCtrl", ->
     expect(scope.addresses.length).toBe(0)
     scope.generateAddress()
     expect(scope.addresses.length).toBe(1)
-    
-  
-    
-    
