@@ -30,7 +30,7 @@ describe "TransactionsCtrl", ->
     expect($state.go).toHaveBeenCalledWith("dashboard")
   )
   
-  it "should not redirect to dashboard if not logged in",  inject((Wallet, $state) ->
+  it "should not redirect to dashboard if logged in",  inject((Wallet, $state) ->
     expect(scope.status.isLoggedIn).toBe(true)
     
     spyOn($state, "go")    
