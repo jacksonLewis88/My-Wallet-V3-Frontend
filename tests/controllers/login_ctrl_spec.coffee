@@ -35,9 +35,3 @@ describe "LoginCtrl", ->
     expect(Wallet.login).toHaveBeenCalled()
     return
   )
-  
-  it "should open a modal to create a new wallet",  inject((Wallet) -> 
-    spyOn(modal, "open").and.callThrough()
-    scope.create()
-    expect(modal.open).toHaveBeenCalled()
-  )
