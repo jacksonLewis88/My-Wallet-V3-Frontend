@@ -2,13 +2,10 @@ walletApp.directive('isEqual', (Wallet) ->
   {
     restrict: 'A'
     require: 'ngModel'
-    scope: {
-      isEqual: '='
-    }
     link: (scope, elem, attrs, ctrl) ->
-      ctrl.$validators.equalityError = (modelValue, viewValue) ->
-        if scope.isEqual == viewValue
-          return true
-        return false
+      ctrl.$validators.isEqual = (modelValue, viewValue) ->
+        if attrs.property? && attrs.property != '' && viewValue?
+          viewValue = viewValue[attrs.property]
+        return attrs.isEqual == viewValue
   }
 )
