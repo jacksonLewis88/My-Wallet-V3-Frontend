@@ -4,7 +4,6 @@ walletApp.controller "AddressCtrl", ($scope, Wallet, $log, $state, $stateParams,
   $scope.show = {watchOnly: false, editLabel: false}
   $scope.errors = {label: null}
   $scope.newLabel = null
-  $scope.hdAddresses = Wallet.hdAddresses
   
   $scope.url = null
   
@@ -27,7 +26,7 @@ walletApp.controller "AddressCtrl", ($scope, Wallet, $log, $state, $stateParams,
         $scope.errors.label = translation
       errorCallback()
     
-    Wallet.changeAddressLabel($scope.address, label, success, error)
+    Wallet.changeLegacyAddressLabel($scope.address, label, success, error)
     
   #################################
   #           Private             #
@@ -38,17 +37,12 @@ walletApp.controller "AddressCtrl", ($scope, Wallet, $log, $state, $stateParams,
     $scope.status    = Wallet.status
     $scope.settings = Wallet.settings
   
-  $scope.$watchCollection "accounts + hdAddresses", () ->
+  $scope.$watchCollection "accounts", () ->
     # Is it a legacy address?
-    address = $filter("getByProperty")("address", $stateParams.address, Wallet.legacyAddresses)
+    address = $filter("getByProperty")("address", $stateParams.address, Wallet.legacyAddresses())
     
-    # Or an HD address?
-    if !address?
-      address = $filter("getByProperty")("address", $stateParams.address, $scope.hdAddresses)
-    
-    if address?
-      $scope.address = address
-      $scope.newLabel = address.label
+    $scope.address = address
+    $scope.newLabel = address.label
           
   # First load:      
   $scope.didLoad()
