@@ -1,5 +1,5 @@
 {
-  "showBuySellTab": ["GB", "NL", "DE", "US"],
+  "showBuySellTab": ["GB", "SE", "DK", "NO", "NL", "DE"],
   "partners": {
     "coinify": {
       "countries": ["GB", "AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI",
