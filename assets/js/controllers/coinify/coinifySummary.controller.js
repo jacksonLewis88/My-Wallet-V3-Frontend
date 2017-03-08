@@ -6,7 +6,8 @@ function CoinifySummaryController ($scope, $q, $timeout, Wallet, buySell, curren
   $scope.$parent.limits = {};
   $scope.exchange = buySell.getExchange();
   $scope.toggleEditAmount = () => $scope.$parent.editAmount = !$scope.$parent.editAmount;
-  $scope.isBankTransfer = () => $scope.isMedium('bank');
+  // $scope.isBankTransfer = () => $scope.isMedium('bank');
+  console.log('coinify summary ctrl scope', $scope)
 
   $scope.getMaxMin = (curr) => {
     const calculateMin = (rate) => {
