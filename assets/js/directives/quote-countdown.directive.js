@@ -11,7 +11,7 @@ function quoteCountdown ($interval) {
     scope: {
       refreshQuote: '&',
       debug: '=',
-      quote: '='
+      q: '='
     },
     templateUrl: 'templates/quote-countdown.pug',
     link: link
@@ -22,10 +22,10 @@ function quoteCountdown ($interval) {
     let timeToExpiration;
     scope.expireCounter = () => timeToExpiration = 3000;
     scope.cancelCounter = () => $interval.cancel(scope.counter);
-    scope.resetCounter = () => timeToExpiration = scope.quote.timeToExpiration;
+    scope.resetCounter = () => timeToExpiration = scope.q.timeToExpiration;
 
     scope.counter = $interval(() => {
-      if (!scope.quote.id) return;
+      if (!scope.q.id) return;
 
       let time = timeToExpiration / 1000 / 60;
       let minutes = parseInt(time, 10);
@@ -38,6 +38,6 @@ function quoteCountdown ($interval) {
     }, 1000);
 
     scope.$on('$destroy', scope.cancelCounter);
-    scope.$watch('quote.id', (id) => id && scope.resetCounter());
+    scope.$watch('q.id', (id) => id && scope.resetCounter());
   }
 }
